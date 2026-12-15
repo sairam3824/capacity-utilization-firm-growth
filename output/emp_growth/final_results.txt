@@ -1,0 +1,460 @@
+Dependent variable (Y): Annual employment growth (%) [ emp_growth ]
+Estimation sample: 455 observations from 174 countries
+
+== Descriptive statistics ==
+                 n  mean    sd   min median    max
+emp_growth     455  6.30  4.90 -5.36   5.39  26.74
+capacity_util  455 76.31  9.06 46.91  76.81 100.00
+outages        455 45.08 28.22  0.00  40.25  99.04
+exporter       455 15.48 15.08  0.00  10.56  76.06
+website        455 68.58 24.00  7.81  73.26 100.00
+foreign_own    455 12.81 12.97  0.00   8.47  81.48
+firm_age       455 22.50  8.90  6.17  20.91  55.03
+female_manager 455 16.79 10.91  0.00  15.16  65.06
+
+== Dummy category counts ==
+     variable       level   n
+         size       Small 172
+         size      Medium 161
+         size       Large 122
+       region         ECA 145
+       region         EAP  61
+       region         LAC  64
+       region      MENAAP  49
+       region         NAM   6
+       region         SAS  15
+       region         SSA 115
+ income_group         Low  50
+ income_group LowerMiddle 118
+ income_group UpperMiddle 132
+ income_group        High 155
+
+== Correlation matrix ==
+               emp_growth capacity_util outages exporter website foreign_own
+emp_growth           1.00          0.10    0.13    -0.07   -0.07        0.10
+capacity_util        0.10          1.00   -0.16     0.17    0.15        0.02
+outages              0.13         -0.16    1.00    -0.20   -0.30        0.13
+exporter            -0.07          0.17   -0.20     1.00    0.50        0.42
+website             -0.07          0.15   -0.30     0.50    1.00        0.23
+foreign_own          0.10          0.02    0.13     0.42    0.23        1.00
+firm_age            -0.19          0.15   -0.23     0.48    0.65        0.23
+female_manager       0.01          0.01    0.09    -0.18   -0.16       -0.14
+               firm_age female_manager
+emp_growth        -0.19           0.01
+capacity_util      0.15           0.01
+outages           -0.23           0.09
+exporter           0.48          -0.18
+website            0.65          -0.16
+foreign_own        0.23          -0.14
+firm_age           1.00          -0.22
+female_manager    -0.22           1.00
+
+
+######## PART 1: MODEL 1 (simple OLS) ########
+
+Call:
+lm(formula = emp_growth ~ capacity_util, data = d)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-10.5827  -3.3230  -0.7939   2.5569  19.8719 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)  
+(Intercept)    2.19066    1.94386   1.127   0.2604  
+capacity_util  0.05387    0.02530   2.129   0.0338 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 4.886 on 453 degrees of freedom
+Multiple R-squared:  0.009911,	Adjusted R-squared:  0.007725 
+F-statistic: 4.535 on 1 and 453 DF,  p-value: 0.03376
+
+
+95% confidence intervals
+                     2.5 %    97.5 %
+(Intercept)   -1.629445194 6.0107576
+capacity_util  0.004154551 0.1035817
+
+Model 1 with country-clustered SEs
+
+t test of coefficients:
+
+              Estimate Std. Error t value Pr(>|t|)  
+(Intercept)   2.190656   2.507816  0.8735   0.3828  
+capacity_util 0.053868   0.032177  1.6741   0.0948 .
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+
+######## PART 2: MULTIPLE REGRESSION AND SPECIFICATION ########
+
+-- Model 2 (final): firm characteristics + size + region + income dummies --
+
+Call:
+lm(formula = emp_growth ~ capacity_util + outages + exporter + 
+    website + foreign_own + firm_age + female_manager + size + 
+    region + income_group, data = d)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-9.9658 -3.2321 -0.2566  2.3957 15.5690 
+
+Coefficients:
+                         Estimate Std. Error t value Pr(>|t|)    
+(Intercept)              5.364197   2.258470   2.375 0.017974 *  
+capacity_util            0.061185   0.025761   2.375 0.017974 *  
+outages                 -0.013754   0.011297  -1.217 0.224081    
+exporter                -0.028429   0.021015  -1.353 0.176825    
+website                  0.024505   0.014656   1.672 0.095230 .  
+foreign_own              0.021092   0.021184   0.996 0.319971    
+firm_age                -0.178776   0.036335  -4.920 1.23e-06 ***
+female_manager           0.002955   0.025697   0.115 0.908495    
+sizeMedium               2.287502   0.577162   3.963 8.63e-05 ***
+sizeLarge                3.138527   0.857402   3.661 0.000283 ***
+regionEAP                0.218538   0.824557   0.265 0.791107    
+regionLAC                1.048955   0.839083   1.250 0.211926    
+regionMENAAP            -1.579788   0.850940  -1.857 0.064054 .  
+regionNAM                3.181506   1.968291   1.616 0.106735    
+regionSAS               -0.360734   1.364057  -0.264 0.791553    
+regionSSA                0.525897   0.930713   0.565 0.572332    
+income_groupLowerMiddle -1.843957   0.871723  -2.115 0.034971 *  
+income_groupUpperMiddle -2.983459   1.034441  -2.884 0.004119 ** 
+income_groupHigh        -3.309180   1.197620  -2.763 0.005967 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 4.543 on 436 degrees of freedom
+Multiple R-squared:  0.1761,	Adjusted R-squared:  0.1421 
+F-statistic: 5.179 on 18 and 436 DF,  p-value: 7.489e-11
+
+
+95% confidence intervals (Model 2)
+                               2.5 %       97.5 %
+(Intercept)              0.925354761  9.803039224
+capacity_util            0.010554487  0.111815017
+outages                 -0.035957316  0.008449544
+exporter                -0.069731426  0.012874338
+website                 -0.004299379  0.053309493
+foreign_own             -0.020543148  0.062726153
+firm_age                -0.250189711 -0.107362902
+female_manager          -0.047550396  0.053460944
+sizeMedium               1.153136790  3.421867367
+sizeLarge                1.453372859  4.823681612
+regionEAP               -1.402062399  1.839137714
+regionLAC               -0.600195089  2.698105214
+regionMENAAP            -3.252241525  0.092665999
+regionNAM               -0.687011761  7.050024670
+regionSAS               -3.041678128  2.320210603
+regionSSA               -1.303344662  2.355137929
+income_groupLowerMiddle -3.557258298 -0.130656090
+income_groupUpperMiddle -5.016568818 -0.950348658
+income_groupHigh        -5.663005624 -0.955353683
+
+-- Specification comparison --
+                        model   n  k       r2   adj_r2 sigma     F       F_p
+        M1: CapacityUtil only 455  1 0.009911 0.007725 4.886 4.535 3.376e-02
+  M2a: + firm characteristics 455  7 0.088529 0.074255 4.719 6.202 6.034e-07
+          M2b: + size dummies 455  9 0.139341 0.121934 4.596 8.005 5.157e-11
+        M2c: + region dummies 455 15 0.159561 0.130844 4.573 5.556 2.062e-10
+ M2: + income dummies (final) 455 18 0.176146 0.142134 4.543 5.179 7.489e-11
+  AIC  BIC
+ 2739 2751
+ 2713 2750
+ 2691 2736
+ 2692 2762
+ 2689 2772
+
+-- Nested F-tests (each model vs the one before) --
+Analysis of Variance Table
+
+Model 1: emp_growth ~ capacity_util
+Model 2: emp_growth ~ capacity_util + outages + exporter + website + foreign_own + 
+    firm_age + female_manager
+Model 3: emp_growth ~ capacity_util + outages + exporter + website + foreign_own + 
+    firm_age + female_manager + size
+Model 4: emp_growth ~ capacity_util + outages + exporter + website + foreign_own + 
+    firm_age + female_manager + size + region
+Model 5: emp_growth ~ capacity_util + outages + exporter + website + foreign_own + 
+    firm_age + female_manager + size + region + income_group
+  Res.Df     RSS Df Sum of Sq       F    Pr(>F)    
+1    453 10814.1                                   
+2    447  9955.4  6    858.69  6.9344 4.724e-07 ***
+3    445  9400.4  2    554.99 13.4454 2.157e-06 ***
+4    439  9179.6  6    220.85  1.7835   0.10086    
+5    436  8998.4  3    181.15  2.9258   0.03356 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+-- Ramsey RESET test (functional form / omitted variables) --
+  model df1 df2   statistic   p.value     method
+1    M1   2 451 0.004262626 0.9957465 RESET test
+2    M2   2 434 0.932827734 0.3942270 RESET test
+
+-- Capacity utilization coefficient across specifications --
+    Estimate Std. Error t value Pr(>|t|)
+M1    0.0539     0.0253  2.1294   0.0338
+M2a   0.0804     0.0251  3.2016   0.0015
+M2b   0.0440     0.0256  1.7202   0.0861
+M2c   0.0531     0.0257  2.0616   0.0398
+M2    0.0612     0.0258  2.3751   0.0180
+
+
+######## PART 3: DUMMY VARIABLES ########
+                             test df     F         p F_cluster p_cluster
+ Size dummies (Medium, Large) = 0  2 9.048 0.0001412    12.697 4.367e-06
+               Region dummies = 0  6 1.543 0.1623590     3.718 1.287e-03
+         Income-group dummies = 0  3 2.926 0.0335569     1.455 2.263e-01
+
+
+######## PART 4: DIAGNOSTICS (Model 2) ########
+                                          test statistic df   p_value
+               Durbin-Watson (autocorrelation)    1.3850 NA 2.788e-12
+            Breusch-Pagan (heteroscedasticity)   45.2036 18 3.873e-04
+        White, special form (fitted, fitted^2)   20.5134  2 3.512e-05
+ White, full (levels, squares, cross-products)  108.9034 46 5.128e-07
+          Jarque-Bera (normality of residuals)   32.4965  2 8.780e-08
+         Shapiro-Wilk (normality of residuals)    0.9789 NA 3.517e-06
+Residual skewness = 0.577, kurtosis = 3.620
+
+Durbin-Watson, Model 1:
+
+	Durbin-Watson test
+
+data:  m1
+DW = 1.3525, p-value = 1.98e-12
+alternative hypothesis: true autocorrelation is greater than 0
+
+Breusch-Pagan, Model 1:
+
+	studentized Breusch-Pagan test
+
+data:  m1
+BP = 0.57146, df = 1, p-value = 0.4497
+
+
+-- VIF (Model 2) --
+          capacity_util                 outages                exporter 
+                   1.20                    2.24                    2.21 
+                website             foreign_own                firm_age 
+                   2.72                    1.66                    2.30 
+         female_manager              sizeMedium               sizeLarge 
+                   1.73                    1.68                    3.18 
+              regionEAP               regionLAC            regionMENAAP 
+                   1.74                    1.88                    1.53 
+              regionNAM               regionSAS               regionSSA 
+                   1.11                    1.31                    3.61 
+income_groupLowerMiddle income_groupUpperMiddle        income_groupHigh 
+                   3.22                    4.86                    7.10 
+
+-- Influential observations (|studentized residual| > 3 or Cook's D > 4/n) --
+           REF_AREA_LABEL   size emp_growth stud_resid cooks_d
+                 Cambodia  Large 26.7357140       3.75  0.1277
+                   Uganda Medium 24.4311771       3.54  0.0251
+               Azerbaijan  Small 19.2723522       3.11  0.0168
+                   Sweden  Large 17.5980625       3.10  0.0193
+               Azerbaijan Medium 21.7023983       3.07  0.0160
+                Sri Lanka  Small 17.2107754       3.07  0.0476
+               Cabo Verde  Small 18.3492088       2.96  0.0179
+                   Kosovo  Large 21.8469982       2.91  0.0279
+                  Burundi  Small 18.5738754       2.64  0.0142
+                   Rwanda  Small 19.4819012       2.36  0.0104
+                    Samoa  Small 16.4965458       2.36  0.0120
+             Sierra Leone Medium 19.5106907       2.32  0.0092
+                 Kiribati  Small 16.7877598       2.30  0.0232
+ Central African Republic Medium  0.4378894      -2.26  0.0131
+                  Uruguay  Large 16.1555386       2.19  0.0118
+                   Jordan Medium 14.7462263       2.17  0.0139
+                  Burundi Medium 18.7519093       2.11  0.0090
+               Madagascar  Small -1.5987796      -2.09  0.0149
+             Burkina Faso  Large  0.6863423      -1.94  0.0091
+            Venezuela, RB  Large  0.7408642      -1.90  0.0107
+          Slovak Republic  Large -0.6935266      -1.82  0.0089
+              Yemen, Rep. Medium -1.7285752      -1.77  0.0131
+              Netherlands  Large  9.2585688       1.74  0.0090
+        Equatorial Guinea Medium -0.6293359      -1.72  0.0104
+              Yemen, Rep.  Small -5.3592196      -1.70  0.0158
+                  Myanmar Medium  0.6155047      -1.64  0.0103
+                   Uganda  Large 15.6201038       1.55  0.0095
+                Sri Lanka Medium 12.4986773       1.43  0.0103
+                 Maldives  Small 12.3612251       1.40  0.0113
+            United States  Large 12.6212988       1.37  0.0213
+                   Bhutan  Small 10.9758329       1.35  0.0090
+
+-- Corrective measure 1: heteroscedasticity-robust (HC1) SEs --
+
+t test of coefficients:
+
+                          Estimate Std. Error t value  Pr(>|t|)    
+(Intercept)              5.3641970  2.4462063  2.1929 0.0288448 *  
+capacity_util            0.0611848  0.0260995  2.3443 0.0195114 *  
+outages                 -0.0137539  0.0125008 -1.1002 0.2718359    
+exporter                -0.0284285  0.0243521 -1.1674 0.2436881    
+website                  0.0245051  0.0152119  1.6109 0.1079214    
+foreign_own              0.0210915  0.0234893  0.8979 0.3697243    
+firm_age                -0.1787763  0.0427292 -4.1839 3.466e-05 ***
+female_manager           0.0029553  0.0279420  0.1058 0.9158178    
+sizeMedium               2.2875021  0.5426325  4.2156 3.031e-05 ***
+sizeLarge                3.1385272  0.8286397  3.7876 0.0001735 ***
+regionEAP                0.2185377  0.7826894  0.2792 0.7802132    
+regionLAC                1.0489551  0.8420497  1.2457 0.2135376    
+regionMENAAP            -1.5797878  0.8473345 -1.8644 0.0629344 .  
+regionNAM                3.1815065  1.5152532  2.0997 0.0363335 *  
+regionSAS               -0.3607338  1.6380278 -0.2202 0.8257994    
+regionSSA                0.5258966  1.0071913  0.5221 0.6018368    
+income_groupLowerMiddle -1.8439572  1.0595328 -1.7403 0.0825032 .  
+income_groupUpperMiddle -2.9834587  1.2290576 -2.4274 0.0156100 *  
+income_groupHigh        -3.3091797  1.3266290 -2.4944 0.0129853 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+-- Corrective measure 2: SEs clustered by country (handles within-country correlation behind the low Durbin-Watson statistic, plus heteroscedasticity) --
+
+t test of coefficients:
+
+                          Estimate Std. Error t value  Pr(>|t|)    
+(Intercept)              5.3641970  3.0765924  1.7436 0.0819422 .  
+capacity_util            0.0611848  0.0310883  1.9681 0.0496902 *  
+outages                 -0.0137539  0.0156513 -0.8788 0.3800097    
+exporter                -0.0284285  0.0273313 -1.0401 0.2988486    
+website                  0.0245051  0.0171131  1.4319 0.1528753    
+foreign_own              0.0210915  0.0240760  0.8760 0.3814918    
+firm_age                -0.1787763  0.0503760 -3.5488 0.0004290 ***
+female_manager           0.0029553  0.0325974  0.0907 0.9278046    
+sizeMedium               2.2875021  0.4545411  5.0326 7.091e-07 ***
+sizeLarge                3.1385272  0.8711643  3.6027 0.0003512 ***
+regionEAP                0.2185377  0.9410490  0.2322 0.8164701    
+regionLAC                1.0489551  1.0003135  1.0486 0.2949310    
+regionMENAAP            -1.5797878  1.1100035 -1.4232 0.1553853    
+regionNAM                3.1815065  0.9326065  3.4114 0.0007065 ***
+regionSAS               -0.3607338  2.2760245 -0.1585 0.8741418    
+regionSSA                0.5258966  1.2911900  0.4073 0.6839904    
+income_groupLowerMiddle -1.8439572  1.4992576 -1.2299 0.2193927    
+income_groupUpperMiddle -2.9834587  1.6656013 -1.7912 0.0739514 .  
+income_groupHigh        -3.3091797  1.7780865 -1.8611 0.0634043 .  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+
+######## PART 5: HYPOTHESIS TESTS (Model 2, clustered SEs) ########
+       variable expected_sign                    H0                     H1
+  capacity_util             +  b(capacity_util) = 0   b(capacity_util) > 0
+        outages             -        b(outages) = 0         b(outages) < 0
+       exporter             +       b(exporter) = 0        b(exporter) > 0
+        website             +        b(website) = 0         b(website) > 0
+    foreign_own             +    b(foreign_own) = 0     b(foreign_own) > 0
+       firm_age             -       b(firm_age) = 0        b(firm_age) < 0
+ female_manager             ? b(female_manager) = 0 b(female_manager) != 0
+ estimate se_cluster       t p_two_sided    ci_low ci_high p_one_sided
+  0.06118     0.0311  1.9681    0.049690  8.32e-05  0.1223    0.024845
+ -0.01375     0.0157 -0.8788    0.380010 -4.45e-02  0.0170    0.190005
+ -0.02843     0.0273 -1.0401    0.298849 -8.21e-02  0.0253    0.850576
+  0.02451     0.0171  1.4319    0.152875 -9.13e-03  0.0581    0.076438
+  0.02109     0.0241  0.8760    0.381492 -2.62e-02  0.0684    0.190746
+ -0.17878     0.0504 -3.5488    0.000429 -2.78e-01 -0.0798    0.000214
+  0.00296     0.0326  0.0907    0.927805 -6.11e-02  0.0670          NA
+    decision_5pct
+        Reject H0
+ Do not reject H0
+ Do not reject H0
+ Do not reject H0
+ Do not reject H0
+        Reject H0
+ Do not reject H0
+
+-- F-tests --
+                                                             test     F df1 df2
+1                             Overall F, Model 1 (all slopes = 0) 4.535   1 453
+2                             Overall F, Model 2 (all slopes = 0) 5.179  18 436
+3                  Overall F, Model 2, clustered (all slopes = 0) 6.560  18 436
+4        Capacity utilization and outages jointly = 0 (clustered) 2.571   2 436
+5 Website, exporter and foreign ownership jointly = 0 (clustered) 1.499   3 436
+          p
+1 3.376e-02
+2 7.489e-11
+3 1.484e-14
+4 7.766e-02
+5 2.141e-01
+
+
+######## ROBUSTNESS CHECKS ########
+                                            check               term  estimate
+                               Model 2 (baseline)      capacity_util  0.061185
+                               Model 2 (baseline)            outages -0.013754
+                               Model 2 (baseline)           exporter -0.028429
+                               Model 2 (baseline)            website  0.024505
+                               Model 2 (baseline)        foreign_own  0.021092
+                               Model 2 (baseline)           firm_age -0.178776
+                               Model 2 (baseline)     female_manager  0.002955
+ Electricity constraint (IN12) instead of outages      capacity_util  0.059357
+ Electricity constraint (IN12) instead of outages    elec_constraint -0.007892
+ Electricity constraint (IN12) instead of outages           exporter -0.027966
+ Electricity constraint (IN12) instead of outages            website  0.022637
+ Electricity constraint (IN12) instead of outages        foreign_own  0.019693
+ Electricity constraint (IN12) instead of outages           firm_age -0.181399
+ Electricity constraint (IN12) instead of outages     female_manager  0.001385
+                Adds capacity utilization squared      capacity_util -0.062859
+                Adds capacity utilization squared I(capacity_util^2)  0.000828
+                Adds capacity utilization squared            outages -0.013570
+                Adds capacity utilization squared           exporter -0.028298
+                Adds capacity utilization squared            website  0.025639
+                Adds capacity utilization squared        foreign_own  0.020876
+                Adds capacity utilization squared           firm_age -0.179954
+                Adds capacity utilization squared     female_manager  0.002832
+               Drops outliers (|stud. resid| > 3)      capacity_util  0.057329
+               Drops outliers (|stud. resid| > 3)            outages -0.014271
+               Drops outliers (|stud. resid| > 3)           exporter -0.038095
+               Drops outliers (|stud. resid| > 3)            website  0.021600
+               Drops outliers (|stud. resid| > 3)        foreign_own  0.004372
+               Drops outliers (|stud. resid| > 3)           firm_age -0.159784
+               Drops outliers (|stud. resid| > 3)     female_manager  0.018955
+                Real annual sales growth (%) as Y      capacity_util -0.042738
+                Real annual sales growth (%) as Y            outages -0.016866
+                Real annual sales growth (%) as Y           exporter  0.007307
+                Real annual sales growth (%) as Y            website  0.063684
+                Real annual sales growth (%) as Y        foreign_own  0.095697
+                Real annual sales growth (%) as Y           firm_age -0.256130
+                Real annual sales growth (%) as Y     female_manager  0.069342
+ se_cluster p_cluster   n adj_r2
+    0.03109  0.049690 455 0.1421
+    0.01565  0.380010 455 0.1421
+    0.02733  0.298849 455 0.1421
+    0.01711  0.152875 455 0.1421
+    0.02408  0.381492 455 0.1421
+    0.05038  0.000429 455 0.1421
+    0.03260  0.927805 455 0.1421
+    0.03203  0.064550 455 0.1400
+    0.01711  0.644835 455 0.1400
+    0.02752  0.310047 455 0.1400
+    0.01673  0.176597 455 0.1400
+    0.02387  0.409898 455 0.1400
+    0.05124  0.000443 455 0.1400
+    0.03213  0.965638 455 0.1400
+    0.29325  0.830371 455 0.1405
+    0.00194  0.669069 455 0.1405
+    0.01581  0.391170 455 0.1405
+    0.02733  0.300981 455 0.1405
+    0.01706  0.133651 455 0.1405
+    0.02422  0.389244 455 0.1405
+    0.05064  0.000422 455 0.1405
+    0.03273  0.931100 455 0.1405
+    0.02893  0.048185 449 0.1551
+    0.01473  0.333307 449 0.1551
+    0.02285  0.096241 449 0.1551
+    0.01630  0.185902 449 0.1551
+    0.01975  0.824874 449 0.1551
+    0.04507  0.000436 449 0.1551
+    0.03164  0.549432 449 0.1551
+    0.07464  0.567227 455 0.0574
+    0.03130  0.590306 455 0.0574
+    0.04617  0.874328 455 0.0574
+    0.03256  0.051138 455 0.0574
+    0.06448  0.138520 455 0.0574
+    0.08440  0.002552 455 0.0574
+    0.06757  0.305336 455 0.0574
+
+Session info:
+[1] "R version 4.6.1 (2026-06-24)"

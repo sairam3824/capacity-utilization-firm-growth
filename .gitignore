@@ -1,0 +1,10 @@
+# Raw World Bank Enterprise Surveys extract (~495 MB, over GitHub's 100 MB limit).
+# Download it from https://data360.worldbank.org/en/dataset/WB_ES (see README).
+WB_ES.csv
+
+# OS / editor
+.DS_Store
+.claude/
+.Rhistory
+.RData
+.Rproj.user/

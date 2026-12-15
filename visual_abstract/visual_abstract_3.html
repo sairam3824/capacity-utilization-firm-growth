@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Visual Abstract 3</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background: #fff;
+    }
+
+    body {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+      line-height: 1.25;
+      color: #000;
+    }
+
+    .page {
+      padding: 10mm 15mm;
+    }
+
+    .top {
+      text-align: center;
+    }
+
+    .top .course {
+      font-size: 10.5pt;
+    }
+
+    h1 {
+      font-size: 14.5pt;
+      margin: 3mm 0 1.5mm;
+    }
+
+    .top .team {
+      font-size: 10.5pt;
+    }
+
+    hr {
+      border: 0;
+      border-top: 0.3mm solid #000;
+      margin: 3mm 0 1mm;
+    }
+
+    h2 {
+      font-size: 11pt;
+      margin: 2.2mm 0 0.8mm;
+    }
+
+    p+p {
+      margin-top: 1.5mm;
+    }
+
+    ul {
+      padding-left: 6mm;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5pt;
+      margin-top: 1mm;
+    }
+
+    th,
+    td {
+      border: 0.25mm solid #000;
+      padding: .6mm 1.5mm;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eee;
+    }
+
+    td.c,
+    th.c {
+      text-align: center;
+    }
+
+    td.r,
+    th.r {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .eq {
+      text-align: center;
+      margin: 2mm 0;
+      font-size: 10.5pt;
+    }
+
+    svg text {
+      font-family: "Times New Roman", Times, serif;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="top">
+      <h1>Capacity Utilization, Electricity and Employment Growth:<br>Evidence from the World Bank Enterprise Surveys</h1>
+      <div class="team">Team No: 8; Fatima Ismail, Sai, Shatakshi Chandra, Madhav Rao &nbsp;
+      </div>
+    </div>
+
+    <hr>
+
+    <h2>Research Question</h2>
+    <p>Do capacity utilization and reliable electricity, along with other firm characteristics, explain differences in
+      the employment growth of firms across countries, and do the answers differ from those for sales growth?</p>
+
+    <h2>Conceptual Framework</h2>
+    <svg viewBox="0 0 600 262" width="62%" style="display:block;margin:0 auto" role="img"
+      aria-label="Conceptual framework">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+          orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+        </marker>
+      </defs>
+      <text x="110" y="13" font-size="12" text-anchor="middle" font-weight="bold">Explanatory variables (X)</text>
+      <text x="490" y="88" font-size="12" text-anchor="middle" font-weight="bold">Dependent variable (Y)</text>
+      <g fill="#fff" stroke="#000" stroke-width="1">
+        <rect x="10" y="22" width="200" height="26" />
+        <rect x="10" y="56" width="200" height="26" />
+        <rect x="10" y="90" width="200" height="26" />
+        <rect x="10" y="124" width="200" height="26" />
+        <rect x="10" y="158" width="200" height="26" />
+        <rect x="10" y="192" width="200" height="26" />
+        <rect x="10" y="226" width="200" height="26" />
+        <rect x="390" y="98" width="200" height="50" stroke-width="1.6" />
+        <rect x="390" y="200" width="200" height="40" stroke-dasharray="4 3" />
+      </g>
+      <g font-size="12" text-anchor="middle">
+        <text x="110" y="39">Capacity utilization</text>
+        <text x="110" y="73">Electrical outages</text>
+        <text x="110" y="107">Website use</text>
+        <text x="110" y="141">Exporting</text>
+        <text x="110" y="175">Foreign ownership</text>
+        <text x="110" y="209">Firm age</text>
+        <text x="110" y="243">Woman top manager</text>
+        <text x="490" y="120" font-weight="bold">Annual employment growth</text>
+        <text x="490" y="136">(% per year)</text>
+        <text x="490" y="217">Controls: firm size,</text>
+        <text x="490" y="232">region, income group</text>
+      </g>
+      <g stroke="#000" stroke-width="1" marker-end="url(#arr)">
+        <line x1="210" y1="35" x2="388" y2="116" />
+        <line x1="210" y1="69" x2="388" y2="119" />
+        <line x1="210" y1="103" x2="388" y2="122" />
+        <line x1="210" y1="137" x2="388" y2="124" />
+        <line x1="210" y1="171" x2="388" y2="127" />
+        <line x1="210" y1="205" x2="388" y2="130" />
+        <line x1="210" y1="239" x2="388" y2="133" />
+        <line x1="490" y1="200" x2="490" y2="150" />
+      </g>
+    </svg>
+
+    <h2>Data Source</h2>
+    <ul>
+      <li>World Bank Enterprise Surveys (WB_ES), World Bank Data360: https://data360.worldbank.org/en/dataset/WB_ES</li>
+      <li>Firm surveys of formal private firms with 5 or more employees, reported as country-level indicators (181
+        economies, 2006 to 2026).</li>
+      <li>Unit of analysis: country and firm-size group (Small 5-19, Medium 20-99, Large 100+ employees), latest survey
+        for each country: 455 observations from 174 countries (capacity utilization is reported for manufacturing
+        firms).</li>
+    </ul>
+
+    <h2>Variables and Descriptive Statistics (n = 455)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Variable</th>
+          <th>Enterprise Survey indicator (code)</th>
+          <th class="c">Type</th>
+          <th class="c">Sign</th>
+          <th class="r">Mean</th>
+          <th class="r">SD</th>
+          <th class="r">Min</th>
+          <th class="r">Max</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Employment growth</td>
+          <td>Annual employment growth, % (PERF2)</td>
+          <td class="c">Dependent</td>
+          <td class="c"></td>
+          <td class="r">6.30</td>
+          <td class="r">4.90</td>
+          <td class="r">-5.36</td>
+          <td class="r">26.74</td>
+        </tr>
+        <tr>
+          <td>Capacity utilization</td>
+          <td>Capacity utilization of manufacturing firms, % (T3)</td>
+          <td class="c">Independent</td>
+          <td class="c">+</td>
+          <td class="r">76.31</td>
+          <td class="r">9.06</td>
+          <td class="r">46.91</td>
+          <td class="r">100.00</td>
+        </tr>
+        <tr>
+          <td>Outages</td>
+          <td>% of firms experiencing electrical outages (IN16)</td>
+          <td class="c">Independent</td>
+          <td class="c">-</td>
+          <td class="r">45.08</td>
+          <td class="r">28.22</td>
+          <td class="r">0.00</td>
+          <td class="r">99.04</td>
+        </tr>
+        <tr>
+          <td>Website</td>
+          <td>% of firms having their own website (T5)</td>
+          <td class="c">Independent</td>
+          <td class="c">+</td>
+          <td class="r">68.58</td>
+          <td class="r">24.00</td>
+          <td class="r">7.81</td>
+          <td class="r">100.00</td>
+        </tr>
+        <tr>
+          <td>Exporter</td>
+          <td>% of firms exporting directly 10%+ of sales (TR16)</td>
+          <td class="c">Independent</td>
+          <td class="c">+</td>
+          <td class="r">15.48</td>
+          <td class="r">15.08</td>
+          <td class="r">0.00</td>
+          <td class="r">76.06</td>
+        </tr>
+        <tr>
+          <td>Foreign ownership</td>
+          <td>% of firms with 10%+ foreign ownership (CAR7)</td>
+          <td class="c">Independent</td>
+          <td class="c">+</td>
+          <td class="r">12.81</td>
+          <td class="r">12.97</td>
+          <td class="r">0.00</td>
+          <td class="r">81.48</td>
+        </tr>
+        <tr>
+          <td>Firm age</td>
+          <td>Age of the establishment, years (CAR1)</td>
+          <td class="c">Control</td>
+          <td class="c">-</td>
+          <td class="r">22.50</td>
+          <td class="r">8.90</td>
+          <td class="r">6.17</td>
+          <td class="r">55.03</td>
+        </tr>
+        <tr>
+          <td>Woman manager</td>
+          <td>% of firms with a woman top manager (GEND4)</td>
+          <td class="c">Control</td>
+          <td class="c">?</td>
+          <td class="r">16.79</td>
+          <td class="r">10.91</td>
+          <td class="r">0.00</td>
+          <td class="r">65.06</td>
+        </tr>
+        <tr>
+          <td>Firm size</td>
+          <td>Small (base), Medium, Large</td>
+          <td class="c">Dummy</td>
+          <td class="c">?</td>
+          <td class="c" colspan="4">Small 172, Medium 161, Large 122</td>
+        </tr>
+        <tr>
+          <td>Region</td>
+          <td>World Bank region (base: ECA)</td>
+          <td class="c">Dummy</td>
+          <td class="c">?</td>
+          <td class="c" colspan="4">7 regions (ECA 145 … NAM 6)</td>
+        </tr>
+        <tr>
+          <td>Income group</td>
+          <td>World Bank income group (base: Low)</td>
+          <td class="c">Dummy</td>
+          <td class="c">?</td>
+          <td class="c" colspan="4">L 50, LM 118, UM 132, H 155</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Proposed Model</h2>
+    <p class="eq"><i>EmpGrowth</i> = β<sub>0</sub> + β<sub>1</sub><i>CapacityUtil</i> + β<sub>2</sub><i>Outages</i> +
+      β<sub>3</sub><i>Website</i> + β<sub>4</sub><i>Exporter</i> + β<sub>5</sub><i>ForeignOwn</i><br>+
+      β<sub>6</sub><i>FirmAge</i> + β<sub>7</sub><i>WomanManager</i> + δ<sub>1</sub><i>Medium</i> +
+      δ<sub>2</sub><i>Large</i> + Σγ<sub>r</sub><i>Region<sub>r</sub></i> + Σθ<sub>g</sub><i>Income<sub>g</sub></i> + <i>u</i></p>
+
+    <h2>Preliminary Results (OLS in R)</h2>
+    <p>The model is jointly significant (F = 5.18, p &lt; 0.001), with R<sup>2</sup> = 0.176 and adjusted R<sup>2</sup>
+      = 0.142. Using standard errors clustered by country, capacity utilization (β = 0.061, p = 0.050) raises
+      employment growth, while firm age lowers it (β = -0.179, p &lt; 0.001). Medium (+2.3 points) and Large (+3.1
+      points) firms add jobs faster than Small firms (joint p &lt; 0.001). Outages, website use, exporting, foreign
+      ownership and a woman top manager are not significant. Durbin-Watson (1.39) and Breusch-Pagan (p &lt; 0.001)
+      show within-country correlation and heteroscedasticity, so clustered SEs are used; all VIFs are below 7.1.</p>
+    <p><b>Compared with sales growth</b> (same regressors, adjusted R<sup>2</sup> = 0.056): capacity utilization and
+      firm size matter for hiring but not for sales, while website use matters for sales but not for hiring. Firm age
+      lowers both.</p>
+
+  </div>
+</body>
+
+</html>

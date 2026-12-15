@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Project Summary</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background: #fff;
+    }
+
+    body {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+      line-height: 1.25;
+      color: #000;
+    }
+
+    .page {
+      padding: 10mm 15mm;
+    }
+
+    .top {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 14.5pt;
+      margin: 0 0 1.5mm;
+    }
+
+    .top .team {
+      font-size: 10.5pt;
+    }
+
+    hr {
+      border: 0;
+      border-top: 0.3mm solid #000;
+      margin: 3mm 0 1mm;
+    }
+
+    h2 {
+      font-size: 11pt;
+      margin: 2.2mm 0 0.8mm;
+    }
+
+    p+p {
+      margin-top: 1.2mm;
+    }
+
+    ul {
+      padding-left: 6mm;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+      margin-top: 1mm;
+    }
+
+    th,
+    td {
+      border: 0.25mm solid #000;
+      padding: .5mm 1.5mm;
+      text-align: left;
+    }
+
+    th {
+      background: #eee;
+    }
+
+    td.r,
+    th.r {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .small {
+      font-size: 8.5pt;
+      margin-top: 1mm;
+    }
+
+    li+li {
+      margin-top: 0.4mm;
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 7mm;
+    }
+
+    .eq {
+      text-align: center;
+      margin: 2mm 0 1mm;
+      font-size: 9.2pt;
+      white-space: nowrap;
+    }
+
+    .note {
+      font-size: 8.5pt;
+      text-align: center;
+      margin-top: 0.5mm;
+    }
+
+    svg text {
+      font-family: "Times New Roman", Times, serif;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="top">
+      <h1>Capacity Utilization, Electricity and Firm Growth:<br>Sales versus Employment in the World Bank Enterprise
+        Surveys</h1>
+      <div class="team">Team No: 8; Fatima Ismail, Sai, Shatakshi Chandra, Madhav Rao &nbsp;|&nbsp; Project in Five
+        Minutes</div>
+    </div>
+
+    <hr>
+
+    <h2>1. Question</h2>
+    <p>Do capacity utilization, power outages and other firm traits explain why firms grow faster in some countries?
+      Is the answer the same for <b>sales growth (Scenario 1)</b> and <b>employment growth (Scenario 2)</b>?</p>
+
+    <h2>2. Data and Method</h2>
+    <ul>
+      <li><b>Data:</b> World Bank Enterprise Surveys, 174 countries. One row = Small, Medium or Large firms in one
+        country (457 rows for sales, 455 for jobs).</li>
+      <li><b>Model 1:</b> growth on capacity utilization only. <b>Model 2:</b> adds outages, exporting, website,
+        foreign ownership, firm age, woman manager, and size, region and income dummies.</li>
+      <li><b>Estimation:</b> OLS, standard errors clustered by country. Same model for both scenarios.</li>
+    </ul>
+
+    <p class="eq"><i>Growth</i> = β<sub>0</sub> + β<sub>1</sub><i>CapUtil</i> + β<sub>2</sub><i>Outages</i> +
+      β<sub>3</sub><i>Exporter</i> + β<sub>4</sub><i>Website</i> + β<sub>5</sub><i>ForeignOwn</i> +
+      β<sub>6</sub><i>FirmAge</i> + β<sub>7</sub><i>WomanMgr</i> + δ<i>Size</i> + γ<i>Region</i> + θ<i>Income</i> + <i>u</i></p>
+
+    <h2>3. Results: Two Scenarios, Different Drivers (Model 2)</h2>
+    <svg viewBox="0 0 615 268" width="100%" style="display:block;margin:0 auto" role="img"
+      aria-label="Effects of a one standard deviation rise in each regressor on sales and employment growth">
+      <g font-size="12" font-weight="bold" text-anchor="middle">
+        <text x="265" y="14">Scenario 1: Sales growth</text>
+        <text x="495" y="14">Scenario 2: Employment growth</text>
+      </g>
+      <!-- row labels -->
+      <g font-size="11" text-anchor="end">
+        <text x="140" y="42">Capacity utilization</text>
+        <text x="140" y="64">Electrical outages</text>
+        <text x="140" y="86">Website use</text>
+        <text x="140" y="108">Exporting</text>
+        <text x="140" y="130">Foreign ownership</text>
+        <text x="140" y="152">Firm age</text>
+        <text x="140" y="174">Woman top manager</text>
+        <text x="140" y="196">Medium vs Small</text>
+        <text x="140" y="218">Large vs Small</text>
+      </g>
+      <!-- frames and zero lines -->
+      <g fill="none" stroke="#000" stroke-width="0.6">
+        <rect x="160" y="24" width="210" height="203" />
+        <rect x="390" y="24" width="210" height="203" />
+      </g>
+      <g stroke="#000" stroke-width="0.4" stroke-dasharray="3 3">
+        <line x1="160" y1="183" x2="370" y2="183" />
+        <line x1="390" y1="183" x2="600" y2="183" />
+      </g>
+      <g stroke="#000" stroke-width="1">
+        <line x1="250" y1="24" x2="250" y2="227" />
+        <line x1="480" y1="24" x2="480" y2="227" />
+      </g>
+      <!-- S1 bars (zero 250, 30 px per point) -->
+      <g stroke="#000" stroke-width="0.8">
+        <rect x="238.2" y="32" width="11.8" height="12" fill="#fff" />
+        <rect x="235.6" y="54" width="14.4" height="12" fill="#fff" />
+        <rect x="250" y="76" width="46.4" height="12" fill="#000" />
+        <rect x="250" y="98" width="1" height="12" fill="#fff" />
+        <rect x="250" y="120" width="40.0" height="12" fill="#fff" />
+        <rect x="181.7" y="142" width="68.3" height="12" fill="#000" />
+        <rect x="250" y="164" width="22.0" height="12" fill="#fff" />
+        <rect x="250" y="186" width="8.1" height="12" fill="#fff" />
+        <rect x="250" y="208" width="18.4" height="12" fill="#fff" />
+      </g>
+      <g font-size="10">
+        <text x="235" y="42" text-anchor="end">-0.39</text>
+        <text x="232" y="64" text-anchor="end">-0.48</text>
+        <text x="299" y="86">+1.54</text>
+        <text x="254" y="108">+0.01</text>
+        <text x="293" y="130">+1.33</text>
+        <text x="185" y="152" fill="#fff">-2.28</text>
+        <text x="275" y="174">+0.73</text>
+        <text x="261" y="196">+0.27</text>
+        <text x="271" y="218">+0.61</text>
+      </g>
+      <!-- S2 bars (zero 480) -->
+      <g stroke="#000" stroke-width="0.8">
+        <rect x="480" y="32" width="16.6" height="12" fill="#000" />
+        <rect x="468.4" y="54" width="11.6" height="12" fill="#fff" />
+        <rect x="480" y="76" width="17.6" height="12" fill="#fff" />
+        <rect x="467.2" y="98" width="12.8" height="12" fill="#fff" />
+        <rect x="480" y="120" width="8.3" height="12" fill="#fff" />
+        <rect x="432.4" y="142" width="47.6" height="12" fill="#000" />
+        <rect x="480" y="164" width="1" height="12" fill="#fff" />
+        <rect x="480" y="186" width="68.6" height="12" fill="#000" />
+        <rect x="480" y="208" width="94.2" height="12" fill="#000" />
+      </g>
+      <g font-size="10">
+        <text x="500" y="42">+0.55</text>
+        <text x="465" y="64" text-anchor="end">-0.39</text>
+        <text x="501" y="86">+0.59</text>
+        <text x="464" y="108" text-anchor="end">-0.43</text>
+        <text x="492" y="130">+0.27</text>
+        <text x="429" y="152" text-anchor="end">-1.59</text>
+        <text x="484" y="174">+0.03</text>
+        <text x="552" y="196">+2.29</text>
+        <text x="571" y="218" text-anchor="end" fill="#fff">+3.14</text>
+      </g>
+      <!-- axes -->
+      <g font-size="10" text-anchor="middle">
+        <text x="190" y="239">-2</text>
+        <text x="250" y="239">0</text>
+        <text x="310" y="239">+2</text>
+        <text x="370" y="239">+4</text>
+        <text x="420" y="239">-2</text>
+        <text x="480" y="239">0</text>
+        <text x="540" y="239">+2</text>
+        <text x="600" y="239">+4</text>
+      </g>
+      <!-- legend -->
+      <g font-size="10.5">
+        <rect x="150" y="251" width="14" height="10" fill="#000" stroke="#000" stroke-width="0.8" />
+        <text x="169" y="260">significant at 5% (clustered SEs)</text>
+        <rect x="350" y="251" width="14" height="10" fill="#fff" stroke="#000" stroke-width="0.8" />
+        <text x="369" y="260">not significant at 5%</text>
+      </g>
+    </svg>
+    <p class="note">Bar = change in yearly growth (percentage points) when a factor rises by one standard deviation.
+      Size rows compare with Small firms.</p>
+
+    <div class="cols">
+      <div>
+        <h2>4. Model Metrics</h2>
+        <table>
+          <thead>
+            <tr><th>Metric</th><th class="r">S1 Sales</th><th class="r">S2 Jobs</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Observations</td><td class="r">457</td><td class="r">455</td></tr>
+            <tr><td>Model 1 R²</td><td class="r">0.001</td><td class="r">0.010</td></tr>
+            <tr><td>Model 2 R²</td><td class="r">0.093</td><td class="r">0.176</td></tr>
+            <tr><td>Model 2 Adjusted R²</td><td class="r">0.056</td><td class="r">0.142</td></tr>
+            <tr><td>F-statistic (p)</td><td class="r">2.51 (&lt;0.001)</td><td class="r">5.18 (&lt;0.001)</td></tr>
+            <tr><td>AIC</td><td class="r">3322</td><td class="r">2689</td></tr>
+            <tr><td>RESET (p)</td><td class="r">0.72</td><td class="r">0.39</td></tr>
+            <tr><td>Durbin-Watson</td><td class="r">1.11</td><td class="r">1.39</td></tr>
+            <tr><td>Breusch-Pagan (p)</td><td class="r">48.5 (&lt;0.001)</td><td class="r">45.2 (&lt;0.001)</td></tr>
+            <tr><td>Jarque-Bera (p)</td><td class="r">25.3 (&lt;0.001)</td><td class="r">32.5 (&lt;0.001)</td></tr>
+            <tr><td>Largest VIF</td><td class="r">7.06</td><td class="r">7.10</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Model fits overall (F test). RESET: form is fine. DW and BP: errors correlated within
+          countries and uneven, so we cluster SEs. VIF &lt; 10: no multicollinearity problem.</p>
+      </div>
+      <div>
+        <h2>5. Key Findings</h2>
+        <ul>
+          <li><b>Jobs follow capacity.</b> +10 points capacity use = +0.61 points hiring (p = 0.025). No effect on
+            sales.</li>
+          <li><b>Sales follow websites.</b> +10 points website use = +0.64 points sales growth (p = 0.023). No
+            effect on jobs.</li>
+          <li><b>Younger firms grow faster.</b> Each extra year of age = −0.26 sales, −0.18 jobs. Only variable
+            significant in both.</li>
+          <li><b>Bigger firms hire faster.</b> Medium +2.3, Large +3.1 points vs Small. Sales: no difference.</li>
+          <li><b>Outages: no effect</b> in either scenario.</li>
+        </ul>
+        <h2>6. Takeaway</h2>
+        <p>What drives growth depends on how you measure it. Going online helps sales; jobs come from firms that
+          are near full capacity. Results are associations, not proof of cause.</p>
+      </div>
+    </div>
+
+  </div>
+</body>
+
+</html>

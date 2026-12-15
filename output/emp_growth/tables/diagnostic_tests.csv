@@ -1,0 +1,7 @@
+"test","statistic","df","p_value"
+"Durbin-Watson (autocorrelation)",1.38504630209534,NA,2.7882226956841e-12
+"Breusch-Pagan (heteroscedasticity)",45.2036370370751,18,0.000387252612244721
+"White, special form (fitted, fitted^2)",20.5133694240911,2,3.51219343628403e-05
+"White, full (levels, squares, cross-products)",108.903449937883,46,5.12835135135144e-07
+"Jarque-Bera (normality of residuals)",32.4964677621786,2,8.77974060062875e-08
+"Shapiro-Wilk (normality of residuals)",0.978857389522083,NA,3.51694487221067e-06

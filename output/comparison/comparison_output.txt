@@ -1,0 +1,103 @@
+== Regression table: estimate, significance, (country-clustered SE) ==
+                    term S1: Sales growth | Model 1 S1: Sales growth | Model 2
+             (Intercept)              8.425 (5.241)              1.926 (7.520)
+           capacity_util             -0.026 (0.068)             -0.043 (0.075)
+                 outages                                        -0.017 (0.031)
+                exporter                                         0.001 (0.046)
+                 website                                       0.064** (0.032)
+             foreign_own                                         0.102 (0.064)
+                firm_age                                     -0.256*** (0.084)
+          female_manager                                         0.067 (0.067)
+              sizeMedium                                         0.269 (0.857)
+               sizeLarge                                         0.612 (1.800)
+               regionEAP                                         2.125 (1.898)
+               regionLAC                                         3.412 (2.232)
+            regionMENAAP                                         3.090 (2.853)
+               regionNAM                                         1.293 (1.559)
+               regionSAS                                       7.142** (2.858)
+               regionSSA                                        5.057* (2.766)
+ income_groupLowerMiddle                                         3.168 (3.209)
+ income_groupUpperMiddle                                         5.412 (3.693)
+        income_groupHigh                                         6.451 (3.959)
+                       n                        457                        457
+               R-squared                      0.001                      0.093
+      Adjusted R-squared                     -0.002                      0.056
+         F-statistic (p)              0.29 (0.5878)              2.51 (0.0006)
+ S2: Employment growth | Model 1 S2: Employment growth | Model 2
+                   2.191 (2.508)                  5.364* (3.077)
+                  0.054* (0.032)                 0.061** (0.031)
+                                                  -0.014 (0.016)
+                                                  -0.028 (0.027)
+                                                   0.025 (0.017)
+                                                   0.021 (0.024)
+                                               -0.179*** (0.050)
+                                                   0.003 (0.033)
+                                                2.288*** (0.455)
+                                                3.139*** (0.871)
+                                                   0.219 (0.941)
+                                                   1.049 (1.000)
+                                                  -1.580 (1.110)
+                                                3.182*** (0.933)
+                                                  -0.361 (2.276)
+                                                   0.526 (1.291)
+                                                  -1.844 (1.499)
+                                                 -2.983* (1.666)
+                                                 -3.309* (1.778)
+                             455                             455
+                           0.010                           0.176
+                           0.008                           0.142
+                   4.53 (0.0338)                   5.18 (0.0000)
+
+== Diagnostics, Model 2 ==
+                                          test S1_statistic      S1_p
+               Durbin-Watson (autocorrelation)       1.1145 6.268e-23
+            Breusch-Pagan (heteroscedasticity)      48.5021 1.267e-04
+        White, special form (fitted, fitted^2)       1.2687 5.303e-01
+ White, full (levels, squares, cross-products)     125.0449 3.103e-09
+          Jarque-Bera (normality of residuals)      25.3064 3.197e-06
+         Shapiro-Wilk (normality of residuals)       0.9869 3.934e-04
+ S2_statistic      S2_p
+       1.3850 2.788e-12
+      45.2036 3.873e-04
+      20.5134 3.512e-05
+     108.9034 5.128e-07
+      32.4965 8.780e-08
+       0.9789 3.517e-06
+
+== Joint tests, Model 2 (dummy tests: clustered p; F-tests as labelled) ==
+                                                            test    S1_F
+                                Size dummies (Medium, Large) = 0 0.06622
+                                              Region dummies = 0 1.96581
+                                        Income-group dummies = 0 2.73067
+                             Overall F, Model 1 (all slopes = 0) 0.29420
+                             Overall F, Model 2 (all slopes = 0) 2.50897
+                  Overall F, Model 2, clustered (all slopes = 0) 2.16582
+        Capacity utilization and outages jointly = 0 (clustered) 0.29450
+ Website, exporter and foreign ownership jointly = 0 (clustered) 3.64241
+      S1_p  S2_F      S2_p
+ 0.9423515 9.048 4.367e-06
+ 0.2998335 1.543 1.287e-03
+ 0.3971121 2.926 2.263e-01
+ 0.5878042 4.535 3.376e-02
+ 0.0006248 5.179 7.489e-11
+ 0.0038485 6.560 1.484e-14
+ 0.7450547 2.571 7.766e-02
+ 0.0128259 1.499 2.141e-01
+
+== Hypothesis tests, Model 2 (clustered SEs) ==
+       variable expected_sign S1_estimate S1_p_one_sided S1_p_two_sided
+  capacity_util             +   -0.043297         0.7185         0.5630
+        outages             -   -0.017014         0.2934         0.5868
+       exporter             +    0.000866         0.4925         0.9850
+        website             +    0.064469         0.0228         0.0457
+    foreign_own             +    0.102385         0.0561         0.1123
+       firm_age             -   -0.256235         0.0012         0.0024
+ female_manager             ?    0.067113             NA         0.3191
+      S1_decision S2_estimate S2_p_one_sided S2_p_two_sided      S2_decision
+ Do not reject H0     0.06118       0.024845       0.049690        Reject H0
+ Do not reject H0    -0.01375       0.190005       0.380010 Do not reject H0
+ Do not reject H0    -0.02843       0.850576       0.298849 Do not reject H0
+        Reject H0     0.02451       0.076438       0.152875 Do not reject H0
+ Do not reject H0     0.02109       0.190746       0.381492 Do not reject H0
+        Reject H0    -0.17878       0.000214       0.000429        Reject H0
+ Do not reject H0     0.00296             NA       0.927805 Do not reject H0

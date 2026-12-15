@@ -1,0 +1,6 @@
+"test","F","df1","df2","p"
+"Overall F, Model 1 (all slopes = 0)",4.53454476646854,1,453,0.0337558772645225
+"Overall F, Model 2 (all slopes = 0)",5.17888384222852,18,436,7.48895761355585e-11
+"Overall F, Model 2, clustered (all slopes = 0)",6.56041227472294,18,436,1.48438628949146e-14
+"Capacity utilization and outages jointly = 0 (clustered)",2.5705104702425,2,436,0.0776554390931267
+"Website, exporter and foreign ownership jointly = 0 (clustered)",1.49928593650775,3,436,0.214086753985149

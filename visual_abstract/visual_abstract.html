@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Visual Abstract</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background: #fff;
+    }
+
+    body {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10.5pt;
+      line-height: 1.3;
+      color: #000;
+    }
+
+    .page {
+      padding: 13mm 17mm;
+    }
+
+    .top {
+      text-align: center;
+    }
+
+    .top .course {
+      font-size: 10.5pt;
+    }
+
+    h1 {
+      font-size: 14.5pt;
+      margin: 3mm 0 1.5mm;
+    }
+
+    .top .team {
+      font-size: 10.5pt;
+    }
+
+    hr {
+      border: 0;
+      border-top: 0.3mm solid #000;
+      margin: 3mm 0 1mm;
+    }
+
+    h2 {
+      font-size: 11pt;
+      margin: 3mm 0 1mm;
+    }
+
+    p+p {
+      margin-top: 1.5mm;
+    }
+
+    ul {
+      padding-left: 6mm;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+      margin-top: 1mm;
+    }
+
+    th,
+    td {
+      border: 0.25mm solid #000;
+      padding: .6mm 1.5mm;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eee;
+    }
+
+    td.c,
+    th.c {
+      text-align: center;
+    }
+
+    td.r,
+    th.r {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .eq {
+      text-align: center;
+      margin: 2mm 0;
+      font-size: 10.5pt;
+    }
+
+    svg text {
+      font-family: "Times New Roman", Times, serif;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="top">
+      <h1>Access to Finance, Electricity and Firm Growth:<br>Evidence from the World Bank Enterprise Surveys</h1>
+      <div class="team">Team No: 8; Fatima Ismail, Sai, Shatakshi Chandra, Madhav Rao &nbsp;
+      </div>
+    </div>
+
+    <hr>
+
+    <h2>Research Question</h2>
+    <p>Do access to bank finance and reliable electricity, along with other firm characteristics, explain differences in
+      the sales growth of firms across countries?</p>
+
+    <h2>Conceptual Framework</h2>
+    <svg viewBox="0 0 600 262" width="62%" style="display:block;margin:0 auto" role="img"
+      aria-label="Conceptual framework">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+          orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+        </marker>
+      </defs>
+      <text x="110" y="13" font-size="12" text-anchor="middle" font-weight="bold">Explanatory variables (X)</text>
+      <text x="490" y="88" font-size="12" text-anchor="middle" font-weight="bold">Dependent variable (Y)</text>
+      <g fill="#fff" stroke="#000" stroke-width="1">
+        <rect x="10" y="22" width="200" height="26" />
+        <rect x="10" y="56" width="200" height="26" />
+        <rect x="10" y="90" width="200" height="26" />
+        <rect x="10" y="124" width="200" height="26" />
+        <rect x="10" y="158" width="200" height="26" />
+        <rect x="10" y="192" width="200" height="26" />
+        <rect x="10" y="226" width="200" height="26" />
+        <rect x="390" y="98" width="200" height="50" stroke-width="1.6" />
+        <rect x="390" y="200" width="200" height="40" stroke-dasharray="4 3" />
+      </g>
+      <g font-size="12" text-anchor="middle">
+        <text x="110" y="39">Access to bank finance</text>
+        <text x="110" y="73">Electrical outages</text>
+        <text x="110" y="107">Website use</text>
+        <text x="110" y="141">Exporting</text>
+        <text x="110" y="175">Foreign ownership</text>
+        <text x="110" y="209">Firm age</text>
+        <text x="110" y="243">Woman top manager</text>
+        <text x="490" y="120" font-weight="bold">Real annual sales growth</text>
+        <text x="490" y="136">(% per year)</text>
+        <text x="490" y="217">Firm size</text>
+        <text x="490" y="232">(Small / Medium / Large)</text>
+      </g>
+      <g stroke="#000" stroke-width="1" marker-end="url(#arr)">
+        <line x1="210" y1="35" x2="388" y2="116" />
+        <line x1="210" y1="69" x2="388" y2="119" />
+        <line x1="210" y1="103" x2="388" y2="122" />
+        <line x1="210" y1="137" x2="388" y2="124" />
+        <line x1="210" y1="171" x2="388" y2="127" />
+        <line x1="210" y1="205" x2="388" y2="130" />
+        <line x1="210" y1="239" x2="388" y2="133" />
+        <line x1="490" y1="200" x2="490" y2="150" />
+      </g>
+    </svg>
+
+    <h2>Data Source</h2>
+    <ul>
+      <li>World Bank Enterprise Surveys (WB_ES), World Bank Data360: https://data360.worldbank.org/en/dataset/WB_ES</li>
+      <li>Firm surveys of formal private firms with 5 or more employees, reported as country-level indicators (181
+        economies, 2006 to 2026).</li>
+      <li>Unit of analysis: country and firm-size group (Small 5-19, Medium 20-99, Large 100+ employees), latest survey
+        for each country: 469 observations from 180 countries.</li>
+    </ul>
+
+    <h2>Variables and Descriptive Statistics (n = 469)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Variable</th>
+          <th>Enterprise Survey indicator (code)</th>
+          <th class="c">Type</th>
+          <th class="c">Sign</th>
+          <th class="r">Mean</th>
+          <th class="r">SD</th>
+          <th class="r">Min</th>
+          <th class="r">Max</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sales growth</td>
+          <td>Real annual sales growth, % (PERF1)</td>
+          <td class="c">Dependent</td>
+          <td class="c"></td>
+          <td class="r">6.32</td>
+          <td class="r">9.19</td>
+          <td class="r">-30.09</td>
+          <td class="r">37.42</td>
+        </tr>
+        <tr>
+          <td>Bank finance</td>
+          <td>% of firms with a bank loan/line of credit (FIN14)</td>
+          <td class="c">Independent</td>
+          <td class="c">+</td>
+          <td class="r">42.48</td>
+          <td class="r">23.30</td>
+          <td class="r">0.00</td>
+          <td class="r">99.45</td>
+        </tr>
+        <tr>
+          <td>Outages</td>
+          <td>% of firms experiencing electrical outages (IN16)</td>
+          <td class="c">Independent</td>
+          <td class="c">-</td>
+          <td class="r">45.87</td>
+          <td class="r">28.45</td>
+          <td class="r">0.00</td>
+          <td class="r">100.00</td>
+        </tr>
+        <tr>
+          <td>Website</td>
+          <td>% of firms having their own website (T5)</td>
+          <td class="c">Independent</td>
+          <td class="c">+</td>
+          <td class="r">67.72</td>
+          <td class="r">24.59</td>
+          <td class="r">1.14</td>
+          <td class="r">100.00</td>
+        </tr>
+        <tr>
+          <td>Exporter</td>
+          <td>% of firms exporting directly 10%+ of sales (TR16)</td>
+          <td class="c">Independent</td>
+          <td class="c">+</td>
+          <td class="r">15.44</td>
+          <td class="r">14.98</td>
+          <td class="r">0.00</td>
+          <td class="r">76.06</td>
+        </tr>
+        <tr>
+          <td>Foreign ownership</td>
+          <td>% of firms with 10%+ foreign ownership (CAR7)</td>
+          <td class="c">Independent</td>
+          <td class="c">+</td>
+          <td class="r">13.04</td>
+          <td class="r">13.00</td>
+          <td class="r">0.00</td>
+          <td class="r">81.48</td>
+        </tr>
+        <tr>
+          <td>Firm age</td>
+          <td>Age of the establishment, years (CAR1)</td>
+          <td class="c">Control</td>
+          <td class="c">-</td>
+          <td class="r">22.44</td>
+          <td class="r">8.81</td>
+          <td class="r">6.17</td>
+          <td class="r">55.03</td>
+        </tr>
+        <tr>
+          <td>Woman manager</td>
+          <td>% of firms with a woman top manager (GEND4)</td>
+          <td class="c">Control</td>
+          <td class="c">?</td>
+          <td class="r">16.83</td>
+          <td class="r">10.92</td>
+          <td class="r">0.00</td>
+          <td class="r">65.06</td>
+        </tr>
+        <tr>
+          <td>Firm size</td>
+          <td>Small (base), Medium, Large</td>
+          <td class="c">Dummy</td>
+          <td class="c">?</td>
+          <td class="c" colspan="4">Small 177, Medium 167, Large 125</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Proposed Model</h2>
+    <p class="eq"><i>SalesGrowth</i> = β<sub>0</sub> + β<sub>1</sub><i>BankFinance</i> + β<sub>2</sub><i>Outages</i> +
+      β<sub>3</sub><i>Website</i> + β<sub>4</sub><i>Exporter</i> + β<sub>5</sub><i>ForeignOwn</i><br>+
+      β<sub>6</sub><i>FirmAge</i> + β<sub>7</sub><i>WomanManager</i> + δ<sub>1</sub><i>Medium</i> +
+      δ<sub>2</sub><i>Large</i> + <i>u</i></p>
+
+    <h2>Preliminary Results (OLS in R)</h2>
+    <p>The model is jointly significant (F = 3.61, p &lt; 0.001), with R<sup>2</sup> = 0.066 and adjusted R<sup>2</sup>
+      = 0.048. Using robust standard errors, website use (β = 0.070, p = 0.013), foreign ownership (β = 0.124, p =
+      0.010) and firm age (β = -0.235, p &lt; 0.001) are significant at 5%. Bank finance and outages have the expected
+      signs but are not yet significant, and the firm-size dummies are jointly insignificant (p = 0.96). The
+      Breusch-Pagan test shows heteroscedasticity (p = 0.004) and all VIFs are below 2.6.</p>
+
+  </div>
+</body>
+
+</html>

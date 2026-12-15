@@ -1,0 +1,157 @@
+Loading required package: zoo
+
+Attaching package: 'zoo'
+
+The following objects are masked from 'package:base':
+
+    as.Date, as.Date.numeric
+
+
+== Descriptive statistics ==
+  sales_growth     capacity_util       outages         exporter     
+ Min.   :-30.090   Min.   : 46.91   Min.   : 0.00   Min.   : 0.000  
+ 1st Qu.:  1.547   1st Qu.: 70.52   1st Qu.:21.59   1st Qu.: 4.032  
+ Median :  6.136   Median : 76.81   Median :40.32   Median :10.514  
+ Mean   :  6.448   Mean   : 76.30   Mean   :45.20   Mean   :15.426  
+ 3rd Qu.: 11.772   3rd Qu.: 82.31   3rd Qu.:69.95   3rd Qu.:22.429  
+ Max.   : 37.420   Max.   :100.00   Max.   :99.04   Max.   :76.065  
+    website         foreign_own        firm_age     female_manager  
+ Min.   :  7.811   Min.   : 0.000   Min.   : 6.17   Min.   : 0.000  
+ 1st Qu.: 53.780   1st Qu.: 3.473   1st Qu.:16.05   1st Qu.: 8.558  
+ Median : 73.262   Median : 8.585   Median :20.88   Median :15.009  
+ Mean   : 68.607   Mean   :12.905   Mean   :22.49   Mean   :16.737  
+ 3rd Qu.: 89.498   3rd Qu.:18.085   3rd Qu.:27.32   3rd Qu.:24.005  
+ Max.   :100.000   Max.   :81.480   Max.   :55.03   Max.   :65.057  
+ finance_constraint
+ Min.   : 0.000    
+ 1st Qu.: 7.301    
+ Median :15.741    
+ Mean   :20.860    
+ 3rd Qu.:30.713    
+ Max.   :80.929    
+
+== Model 1: simple OLS ==
+
+Call:
+lm(formula = sales_growth ~ capacity_util, data = d)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-36.409  -4.796  -0.334   5.397  30.791 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)  
+(Intercept)    8.42463    3.67045   2.295   0.0222 *
+capacity_util -0.02591    0.04777  -0.542   0.5878  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 9.229 on 455 degrees of freedom
+Multiple R-squared:  0.0006462,	Adjusted R-squared:  -0.00155 
+F-statistic: 0.2942 on 1 and 455 DF,  p-value: 0.5878
+
+
+== Model 2: multivariate OLS ==
+
+Call:
+lm(formula = sales_growth ~ capacity_util + outages + exporter + 
+    website + foreign_own + firm_age + female_manager + size, 
+    data = d)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-36.135  -4.769  -0.374   5.294  28.068 
+
+Coefficients:
+               Estimate Std. Error t value Pr(>|t|)   
+(Intercept)     6.46615    4.26511   1.516  0.13021   
+capacity_util  -0.02872    0.05032  -0.571  0.56838   
+outages        -0.01572    0.01660  -0.947  0.34399   
+exporter       -0.04220    0.03736  -1.130  0.25929   
+website         0.07594    0.02507   3.029  0.00259 **
+foreign_own     0.11931    0.03921   3.043  0.00248 **
+firm_age       -0.20215    0.06700  -3.017  0.00270 **
+female_manager  0.07568    0.04173   1.813  0.07044 . 
+sizeMedium     -0.01102    1.11263  -0.010  0.99210   
+sizeLarge       0.25044    1.57421   0.159  0.87367   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 9.036 on 447 degrees of freedom
+Multiple R-squared:  0.05882,	Adjusted R-squared:  0.03987 
+F-statistic: 3.104 on 9 and 447 DF,  p-value: 0.001244
+
+
+== 95% confidence intervals (Model 2) ==
+                      2.5 %      97.5 %
+(Intercept)    -1.916005479 14.84830691
+capacity_util  -0.127606054  0.07016066
+outages        -0.048346721  0.01689745
+exporter       -0.115632509  0.03122725
+website         0.026676240  0.12521029
+foreign_own     0.042265268  0.19636472
+firm_age       -0.333828025 -0.07047453
+female_manager -0.006337442  0.15770213
+sizeMedium     -2.197658682  2.17561948
+sizeLarge      -2.843343874  3.34421728
+
+== Durbin-Watson ==
+
+	Durbin-Watson test
+
+data:  m2
+DW = 1.0995, p-value < 2.2e-16
+alternative hypothesis: true autocorrelation is greater than 0
+
+
+== Breusch-Pagan ==
+
+	studentized Breusch-Pagan test
+
+data:  m2
+BP = 24.345, df = 9, p-value = 0.003788
+
+
+== White test (BP with squares) ==
+
+	studentized Breusch-Pagan test
+
+data:  m2
+BP = 0.067339, df = 2, p-value = 0.9669
+
+
+== VIF ==
+ capacity_util        outages       exporter        website    foreign_own 
+          1.16           1.23           1.77           2.01           1.46 
+      firm_age female_manager     sizeMedium      sizeLarge 
+          1.98           1.16           1.58           2.74 
+
+== Model 2 with robust (HC1) SEs ==
+
+t test of coefficients:
+
+                Estimate Std. Error t value  Pr(>|t|)    
+(Intercept)     6.466151   5.151686  1.2552 0.2100792    
+capacity_util  -0.028723   0.060749 -0.4728 0.6365784    
+outages        -0.015725   0.017148 -0.9170 0.3596480    
+exporter       -0.042203   0.034104 -1.2375 0.2165588    
+website         0.075943   0.026063  2.9139 0.0037488 ** 
+foreign_own     0.119315   0.048911  2.4394 0.0150986 *  
+firm_age       -0.202151   0.055281 -3.6568 0.0002858 ***
+female_manager  0.075682   0.044220  1.7115 0.0876838 .  
+sizeMedium     -0.011020   1.109281 -0.0099 0.9920784    
+sizeLarge       0.250437   1.547402  0.1618 0.8715023    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+== F-test: size dummies jointly zero ==
+Analysis of Variance Table
+
+Model 1: sales_growth ~ capacity_util + outages + exporter + website + 
+    foreign_own + firm_age + female_manager
+Model 2: sales_growth ~ capacity_util + outages + exporter + website + 
+    foreign_own + firm_age + female_manager + size
+  Res.Df   RSS Df Sum of Sq      F Pr(>F)
+1    449 36503                           
+2    447 36499  2    3.4089 0.0209 0.9793

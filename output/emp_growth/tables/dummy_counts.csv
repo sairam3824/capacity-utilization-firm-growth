@@ -1,0 +1,15 @@
+"variable","level","n"
+"size","Small",172
+"size","Medium",161
+"size","Large",122
+"region","ECA",145
+"region","EAP",61
+"region","LAC",64
+"region","MENAAP",49
+"region","NAM",6
+"region","SAS",15
+"region","SSA",115
+"income_group","Low",50
+"income_group","LowerMiddle",118
+"income_group","UpperMiddle",132
+"income_group","High",155

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Presentation Script</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #fff;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 11pt;
+      line-height: 1.35;
+      color: #000;
+      max-width: 180mm;
+      margin: 0 auto;
+    }
+
+    .top {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 15pt;
+      margin-bottom: 1.5mm;
+    }
+
+    .team {
+      font-size: 10.5pt;
+    }
+
+    hr {
+      border: 0;
+      border-top: 0.3mm solid #000;
+      margin: 3mm 0 2mm;
+    }
+
+    h2 {
+      font-size: 13pt;
+      margin: 4mm 0 1.5mm;
+    }
+
+    h3 {
+      font-size: 11pt;
+      margin: 3.5mm 0 1mm;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 0.2mm solid #000;
+      padding-bottom: 0.5mm;
+    }
+
+    h3 .t {
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    p+p {
+      margin-top: 1.5mm;
+    }
+
+    .cue {
+      font-style: italic;
+      font-size: 10pt;
+      color: #333;
+    }
+
+    .tip {
+      font-size: 10pt;
+      border: 0.25mm solid #000;
+      padding: 1.5mm 2.5mm;
+      margin-top: 2mm;
+    }
+
+    .qa {
+      break-inside: avoid;
+      margin-top: 2.2mm;
+    }
+
+    .qa .q {
+      font-weight: bold;
+    }
+
+    .qa .a {
+      margin-left: 5mm;
+    }
+
+    h4 {
+      font-size: 11pt;
+      margin: 4mm 0 0;
+      font-style: italic;
+    }
+
+    .break {
+      break-before: page;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top">
+    <h1>Presentation Script and Possible Questions</h1>
+    <div class="team">Capacity Utilization, Electricity and Firm Growth: Sales versus Employment &nbsp;|&nbsp; Team No: 8
+    </div>
+  </div>
+  <hr>
+
+  <p class="cue">About 660 words, which takes about 5 minutes at a steady pace. The script is split into four parts,
+    one per speaker. Text in italics tells you what to point to on the summary page.</p>
+
+  <h2>Part A: Script</h2>
+
+  <h3><span>Speaker 1: Question and Data</span><span class="t">0:00 – 1:00</span></h3>
+  <p>Good morning. We are Team 8, and our project is on capacity utilization, electricity and firm growth.</p>
+  <p>A firm can grow in two ways: it can sell more, or it can hire more. People often treat these as the same thing,
+    but they need not be. A firm with idle machines and idle staff can sell more without hiring anyone. So we asked:
+    do capacity utilization, power outages and other firm traits explain why firms grow faster in some countries? And
+    is the answer the same for <b>sales growth</b>, our Scenario 1, and <b>employment growth</b>, our Scenario 2?</p>
+  <p>Our data come from the World Bank Enterprise Surveys, covering 174 countries. Each row is one size group, Small,
+    Medium or Large firms, in one country. That gives us 457 rows for sales and 455 for employment.</p>
+
+  <h3><span>Speaker 2: Method</span><span class="t">1:00 – 2:00</span></h3>
+  <p class="cue">Point to section 2 and the equation.</p>
+  <p>We used two models. Model 1 is a simple regression of growth on capacity utilization alone. Model 2 adds
+    electrical outages, exporting, website use, foreign ownership, firm age and having a woman top manager, plus dummy
+    variables for firm size, region and income group.</p>
+  <p>We built Model 2 in four steps, adding one group of variables at a time, and checked each step with adjusted R²,
+    AIC, F-tests and the RESET test.</p>
+  <p>The key point is that <b>both scenarios use exactly the same model and the same countries</b>. Only the outcome
+    changes. So any difference we find comes from how growth is measured, not from the data.</p>
+  <p>We estimated by OLS. Because the three size groups of one country share the same national shocks, we clustered
+    the standard errors by country.</p>
+
+  <h3><span>Speaker 3: Results</span><span class="t">2:00 – 3:30</span></h3>
+  <p class="cue">Point to the chart. Left panel is sales, right panel is jobs.</p>
+  <p>This chart is our main result. Each bar shows how much yearly growth changes when a factor rises by one standard
+    deviation. Black bars are significant at 5 percent; white bars are not.</p>
+  <p>Look at the two panels and you see that <b>different things drive sales and jobs</b>.</p>
+  <p>On the right, for jobs, capacity utilization is black. Ten more points of capacity use means 0.61 points faster
+    hiring. A firm running near full capacity has to hire to grow. But on the left, for sales, the same bar is white
+    and near zero. A firm with spare capacity can sell more with the workers it already has.</p>
+  <p>Website use is the opposite. It is black for sales, adding 0.64 points of sales growth per ten points, but not
+    significant for jobs. Going online widens markets without needing many new workers.</p>
+  <p>Firm size also matters only for jobs. Medium and Large groups hire 2.3 and 3.1 points faster than Small ones,
+    but their sales grow no faster.</p>
+  <p>Firm age is the one factor that matters in both: older firms grow slower, on sales and on jobs.</p>
+  <p>And one surprise: power outages show no effect in either scenario.</p>
+
+  <h3><span>Speaker 4: Metrics and Takeaway</span><span class="t">3:30 – 5:00</span></h3>
+  <p class="cue">Point to the Model Metrics table.</p>
+  <p>Now, how good are these models? Both pass the overall F-test with p below 0.001. Adjusted R² is 0.142 for jobs
+    and 0.056 for sales, so the model explains jobs better than sales. That is normal for cross-country data, where
+    much of growth depends on shocks we cannot see.</p>
+  <p>The RESET test shows no problem with the functional form, and the largest VIF is 7.1, below the usual limit of
+    10, so multicollinearity is not a concern.</p>
+  <p>We did find two problems. Breusch-Pagan shows heteroscedasticity, and Durbin-Watson, at 1.11 and 1.39, shows
+    errors are correlated within countries. Clustering by country fixes both. Residuals are not normal, but with over
+    450 observations our tests are still approximately valid. The main results also held in three robustness checks.</p>
+  <p class="cue">Point to the Takeaway.</p>
+  <p>So our takeaway is simple: <b>what drives growth depends on how you measure it.</b> Policies like getting firms
+    online can lift sales but may create few jobs. Jobs depend more on firms that are close to full capacity.</p>
+  <p>One limit: this is one cross-section, so these are associations, not proof of cause. Panel data would help.
+    Thank you. We are happy to take questions.</p>
+
+  <div class="tip"><b>Delivery tips.</b> Rehearse with a timer; aim for 4:45 so you have room. If you run late, cut the
+    firm-size paragraph in Speaker 3 and the robustness sentence in Speaker 4. Say numbers slowly and round them
+    (“about 0.6 points”).</div>
+
+  <h2 class="break">Part B: Possible Questions and Answers</h2>
+
+  <h4>About the data</h4>
+
+  <div class="qa">
+    <p class="q">Q1. Why did you use country-size group averages instead of individual firms?</p>
+    <p class="a">Data360 publishes the Enterprise Surveys as indicators by country and firm size, not firm-level
+      records. So our unit is “Small firms in country X”. This means our results describe groups of firms and
+      economies, not individual firms, and we say so in our limitations.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q2. Surveys run from 2010 to 2026. Is it fair to compare different years?</p>
+    <p class="a">We take each country's latest survey, so years differ. Sales growth is in real terms, which removes
+      inflation. We have no year controls, so global shocks in a given year could add noise. That is one reason R² is
+      low and one reason we would like panel data.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q3. Why did 12 observations drop out?</p>
+    <p class="a">Capacity utilization is only asked of manufacturing firms, and 12 groups had no value. Two more lack
+      employment growth. Both scenarios use almost the same rows, so differences between them are not caused by a
+      different sample.</p>
+  </div>
+
+  <h4>About the method</h4>
+
+  <div class="qa">
+    <p class="q">Q4. Why cluster standard errors by country?</p>
+    <p class="a">The three size groups of one country share the same economy, rules and shocks, so their errors are
+      correlated. Normal OLS standard errors assume independence and would be too small. Clustering by country allows
+      for that correlation and for heteroscedasticity at the same time.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q5. Durbin-Watson is for time series. Why use it on cross-section data?</p>
+    <p class="a">Our rows are sorted by country, so neighbouring rows are usually the same country. A low DW (1.11,
+      1.39) therefore picks up within-country correlation, not time correlation. We used it as a signal, and the fix
+      is the country clustering.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q6. Why one-sided tests?</p>
+    <p class="a">For most variables theory gives a clear expected sign, for example capacity utilization positive and
+      firm age negative, so the alternative is one-sided. For woman top manager and the dummies there is no clear
+      expectation, so we used two-sided tests. Capacity utilization for jobs is also significant two-sided
+      (p = 0.0497).</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q7. How did you avoid the dummy variable trap?</p>
+    <p class="a">For each group with k categories we used k − 1 dummies. The base groups are Small firms, Europe and
+      Central Asia, and Low income. Every dummy coefficient is a difference from its base.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q8. For sales, AIC is lowest for the smaller model M2a. Why keep the full Model 2?</p>
+    <p class="a">Adjusted R² is highest for the full model in both scenarios, the income dummies add significantly
+      (nested F p = 0.043), and we wanted identical models in both scenarios so they can be compared. The AIC gap is
+      small (3317 against 3322).</p>
+  </div>
+
+  <h4>About the results</h4>
+
+  <div class="qa">
+    <p class="q">Q9. R² is only 0.056 for sales. Is the model useful?</p>
+    <p class="a">Low R² is common in cross-country growth data, because growth depends on many shocks we cannot
+      observe. Our aim is to test whether specific factors matter, not to predict growth. The model is still jointly
+      significant (F p &lt; 0.001), and the key coefficients are significant.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q10. Could causation run the other way: firms that hire fast report high capacity use?</p>
+    <p class="a">Yes, that is possible, and with one cross-section we cannot rule it out. So we describe the results as
+      associations. Panel data or an instrument for capacity utilization would be needed to show cause.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q11. How do you interpret the capacity utilization coefficient of 0.061?</p>
+    <p class="a">Holding everything else fixed, a group whose capacity use is 1 point higher has employment growth
+      0.061 points higher per year. Ten points higher means about 0.6 points faster hiring. One standard deviation (9
+      points) means 0.55 points.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q12. Why are outages not significant when the literature finds big costs?</p>
+    <p class="a">Studies like Allcott et al. (2016) compare plants within one country. Across countries, outages move
+      closely with income and region, which are already in the model, so little separate variation is left. We also
+      tried another measure (electricity as a major obstacle) and it was also insignificant.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q13. Why do bigger firms hire faster? Most studies say small firms create jobs.</p>
+    <p class="a">Size is measured at the survey date. A firm that hired a lot may have moved from Small into Medium,
+      so fast hirers end up in the bigger groups. Part of this result may come from that, and we mention it as a
+      caution.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q14. Why would capacity matter for jobs but not for sales?</p>
+    <p class="a">This matches Okun's idea linking output and employment. A firm with spare capacity can raise sales
+      with its current staff. A firm near its limit has to add workers to grow. So capacity shows up in hiring, not
+      in sales.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q15. What about high-income countries?</p>
+    <p class="a">High-income economies show faster sales growth but slower hiring than low-income ones, which fits
+      growth through productivity and capital. Under clustered errors the sales gap is not significant and the jobs
+      gap is only significant at 10% (p = 0.063), so we treat it as a pattern, not a firm result.</p>
+  </div>
+
+  <h4>About the diagnostics and robustness</h4>
+
+  <div class="qa">
+    <p class="q">Q16. Residuals are not normal. Does that break your tests?</p>
+    <p class="a">Normality is needed for exact t and F tests in small samples. With more than 450 observations, the
+      central limit theorem makes the tests approximately valid. Jarque-Bera rejection mainly reflects a few
+      outliers.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q17. What did you do about outliers?</p>
+    <p class="a">We dropped observations with studentized residuals above 3 (five for sales, such as South Sudan, and
+      six for jobs) and re-ran the model. Capacity utilization for jobs stayed significant (β = 0.057, p = 0.048).</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q18. What robustness checks did you run?</p>
+    <p class="a">Three: replacing outages with the share of firms calling electricity a major obstacle, adding
+      capacity utilization squared, and dropping outliers. Main results held, though in the first check website (for
+      sales) and capacity (for jobs) weakened to the 10% level.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q19. Is there multicollinearity, for example between outages and income?</p>
+    <p class="a">The largest VIF is 7.1, for the high-income dummy, below the usual cut-off of 10. The firm
+      characteristics all have VIFs below 3.</p>
+  </div>
+  <div class="qa">
+    <p class="q">Q20. Could you add country fixed effects?</p>
+    <p class="a">In principle yes, because each country has up to three size groups. That would compare size groups
+      within the same country and remove all country-level factors, but the region and income dummies would drop out.
+      We did not run it; it is a good next step.</p>
+  </div>
+
+  <h4>About the policy message</h4>
+
+  <div class="qa">
+    <p class="q">Q21. What should a policymaker take from this?</p>
+    <p class="a">Be clear about the goal. Support for going online may raise sales but create few jobs. If the goal is
+      jobs, focus on firms already near capacity, for example through credit for expansion. Making it easier to start
+      new firms may help both, since younger firms grow faster on both measures.</p>
+  </div>
+
+</body>
+
+</html>
